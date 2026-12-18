@@ -3,7 +3,7 @@ package br.com.vinicius.goldenraspberryawards.api.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
+
 
 
 
