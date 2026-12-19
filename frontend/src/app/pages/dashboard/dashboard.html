@@ -89,3 +89,32 @@
     </table>
   </div>
 </div>
+<div class="card mt-4">
+  <div class="card-body">
+    <h5 class="card-title">List movie winners by year</h5>
+
+    <div class="input-group mb-3">
+      <input #ano type="number" class="form-control" placeholder="Search by year" />
+      <button class="btn btn-primary" (click)="buscarVencedores(ano.value)">Search</button>
+    </div>
+
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Year</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of vencedores(); track item.id) {
+          <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.year }}</td>
+            <td>{{ item.title }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

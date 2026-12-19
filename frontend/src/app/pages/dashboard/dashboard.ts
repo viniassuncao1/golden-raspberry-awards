@@ -4,6 +4,7 @@ import {
   StudioWinCount,
   YearWinnerCount,
   ProducerInterval,
+  Movie,
 } from '../../services/movie.service';
 
 @Component({
@@ -17,6 +18,7 @@ export class Dashboard implements OnInit {
   estudios = signal<StudioWinCount[]>([]);
   maioresIntervalos = signal<ProducerInterval[]>([]);
   menoresIntervalos = signal<ProducerInterval[]>([]);
+  vencedores = signal<Movie[]>([]);
 
   constructor(private movieService: MovieService) {}
 
@@ -31,5 +33,14 @@ export class Dashboard implements OnInit {
       this.maioresIntervalos.set(resposta.max);
       this.menoresIntervalos.set(resposta.min);
     });
+  }
+  
+  buscarVencedores(ano: string): void {
+    if (!ano) {
+      return;
+    }
+    this.movieService
+      .buscarVencedoresPorAno(ano)
+      .subscribe((resposta) => this.vencedores.set(resposta));
   }
 }

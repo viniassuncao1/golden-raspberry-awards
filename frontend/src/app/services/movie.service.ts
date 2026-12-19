@@ -19,6 +19,12 @@ export interface ProducerInterval {
   followingWin: number;
 }
 
+export interface Movie {
+  id: number;
+  year: number;
+  title: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class MovieService {
   private url = 'https://challenge.outsera.tech/api/movies';
@@ -40,5 +46,9 @@ export class MovieService {
     return this.http.get<{ min: ProducerInterval[]; max: ProducerInterval[] }>(
       `${this.url}/maxMinWinIntervalForProducers`,
     );
+  }
+
+  buscarVencedoresPorAno(ano: string): Observable<Movie[]> {
+    return this.http.get<Movie[]>(`${this.url}/winnersByYear?year=${ano}`);
   }
 }
