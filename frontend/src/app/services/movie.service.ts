@@ -1,0 +1,44 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export interface YearWinnerCount {
+  year: number;
+  winnerCount: number;
+}
+
+export interface StudioWinCount {
+  name: string;
+  winCount: number;
+}
+
+export interface ProducerInterval {
+  producer: string;
+  interval: number;
+  previousWin: number;
+  followingWin: number;
+}
+
+@Injectable({ providedIn: 'root' })
+export class MovieService {
+  private url = 'https://challenge.outsera.tech/api/movies';
+
+  constructor(private http: HttpClient) {}
+
+  buscarAnosComMaisDeUmVencedor(): Observable<{ years: YearWinnerCount[] }> {
+    return this.http.get<{ years: YearWinnerCount[] }>(`${this.url}/yearsWithMultipleWinners`);
+  }
+
+  buscarEstudiosComMaisVitorias(): Observable<{ studios: StudioWinCount[] }> {
+    return this.http.get<{ studios: StudioWinCount[] }>(`${this.url}/studiosWithWinCount`);
+  }
+
+  buscarIntervalosDosProdutores(): Observable<{
+    min: ProducerInterval[];
+    max: ProducerInterval[];
+  }> {
+    return this.http.get<{ min: ProducerInterval[]; max: ProducerInterval[] }>(
+      `${this.url}/maxMinWinIntervalForProducers`,
+    );
+  }
+}

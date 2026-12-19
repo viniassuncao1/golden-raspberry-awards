@@ -1,1 +1,91 @@
-<p>dashboard works!</p>
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">List years with multiple winners</h5>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Win Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of anos(); track item.year) {
+          <tr>
+            <td>{{ item.year }}</td>
+            <td>{{ item.winnerCount }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="card mt-4">
+  <div class="card-body">
+    <h5 class="card-title">Top 3 studios with winners</h5>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Win Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of estudios(); track item.name) {
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.winCount }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="card mt-4">
+  <div class="card-body">
+    <h5 class="card-title">Producers with longest and shortest interval between wins</h5>
+
+    <h6>Maximum</h6>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Producer</th>
+          <th>Interval</th>
+          <th>Previous Year</th>
+          <th>Following Year</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of maioresIntervalos(); track $index) {
+          <tr>
+            <td>{{ item.producer }}</td>
+            <td>{{ item.interval }}</td>
+            <td>{{ item.previousWin }}</td>
+            <td>{{ item.followingWin }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h6>Minimum</h6>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Producer</th>
+          <th>Interval</th>
+          <th>Previous Year</th>
+          <th>Following Year</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of menoresIntervalos(); track $index) {
+          <tr>
+            <td>{{ item.producer }}</td>
+            <td>{{ item.interval }}</td>
+            <td>{{ item.previousWin }}</td>
+            <td>{{ item.followingWin }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
