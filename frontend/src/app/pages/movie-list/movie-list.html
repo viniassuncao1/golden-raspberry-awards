@@ -1,1 +1,57 @@
-<p>movie-list works!</p>
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">List movies</h5>
+    <div class="row g-2 mb-3">
+      <div class="col">
+        <input #ano type="number" class="form-control" placeholder="Filter by year" />
+      </div>
+      <div class="col">
+        <select #vencedor class="form-select">
+          <option value="">Yes/No</option>
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-primary" (click)="filtrar(ano.value, vencedor.value)">Filter</button>
+      </div>
+    </div>  
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Year</th>
+          <th>Title</th>
+          <th>Winner?</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of filmes(); track item.id) {
+          <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.year }}</td>
+            <td>{{ item.title }}</td>
+            <td>{{ item.winner ? 'Yes' : 'No' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <div class="d-flex justify-content-center align-items-center gap-3">
+      <button
+        class="btn btn-outline-primary"
+        [disabled]="pagina() === 0"
+        (click)="irParaPagina(pagina() - 1)"
+      >
+        Previous
+      </button>
+      <span>Page {{ pagina() + 1 }} of {{ totalPaginas() }}</span>
+      <button
+        class="btn btn-outline-primary"
+        [disabled]="pagina() + 1 >= totalPaginas()"
+        (click)="irParaPagina(pagina() + 1)"
+      >
+        Next
+      </button>
+    </div>
+  </div>
+</div>

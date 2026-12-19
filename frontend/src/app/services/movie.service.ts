@@ -23,6 +23,7 @@ export interface Movie {
   id: number;
   year: number;
   title: string;
+  winner: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -50,5 +51,20 @@ export class MovieService {
 
   buscarVencedoresPorAno(ano: string): Observable<Movie[]> {
     return this.http.get<Movie[]>(`${this.url}/winnersByYear?year=${ano}`);
+  }
+
+  buscarFilmes(
+    pagina: number,
+    ano: string,
+    vencedor: string,
+  ): Observable<{ content: Movie[]; totalPages: number }> {
+    let endereco = `${this.url}?page=${pagina}&size=10`;
+    if (ano) {
+      endereco += `&year=${ano}`;
+    }
+    if (vencedor) {
+      endereco += `&winner=${vencedor}`;
+    }
+    return this.http.get<{ content: Movie[]; totalPages: number }>(endereco);
   }
 }

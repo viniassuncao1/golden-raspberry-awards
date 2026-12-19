@@ -1,120 +1,133 @@
-<div class="card">
-  <div class="card-body">
-    <h5 class="card-title">List years with multiple winners</h5>
-    <table class="table table-bordered">
-      <thead>
-        <tr>
-          <th>Year</th>
-          <th>Win Count</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of anos(); track item.year) {
-          <tr>
-            <td>{{ item.year }}</td>
-            <td>{{ item.winnerCount }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-</div>
-<div class="card mt-4">
-  <div class="card-body">
-    <h5 class="card-title">Top 3 studios with winners</h5>
-    <table class="table table-bordered">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Win Count</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of estudios(); track item.name) {
-          <tr>
-            <td>{{ item.name }}</td>
-            <td>{{ item.winCount }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-</div>
-<div class="card mt-4">
-  <div class="card-body">
-    <h5 class="card-title">Producers with longest and shortest interval between wins</h5>
-
-    <h6>Maximum</h6>
-    <table class="table table-bordered">
-      <thead>
-        <tr>
-          <th>Producer</th>
-          <th>Interval</th>
-          <th>Previous Year</th>
-          <th>Following Year</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of maioresIntervalos(); track $index) {
-          <tr>
-            <td>{{ item.producer }}</td>
-            <td>{{ item.interval }}</td>
-            <td>{{ item.previousWin }}</td>
-            <td>{{ item.followingWin }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-
-    <h6>Minimum</h6>
-    <table class="table table-bordered">
-      <thead>
-        <tr>
-          <th>Producer</th>
-          <th>Interval</th>
-          <th>Previous Year</th>
-          <th>Following Year</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of menoresIntervalos(); track $index) {
-          <tr>
-            <td>{{ item.producer }}</td>
-            <td>{{ item.interval }}</td>
-            <td>{{ item.previousWin }}</td>
-            <td>{{ item.followingWin }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-</div>
-<div class="card mt-4">
-  <div class="card-body">
-    <h5 class="card-title">List movie winners by year</h5>
-
-    <div class="input-group mb-3">
-      <input #ano type="number" class="form-control" placeholder="Search by year" />
-      <button class="btn btn-primary" (click)="buscarVencedores(ano.value)">Search</button>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">List years with multiple winners</h5>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Win Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of anos(); track item.year) {
+              <tr>
+                <td>{{ item.year }}</td>
+                <td>{{ item.winnerCount }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
+  </div>
 
-    <table class="table table-bordered">
-      <thead>
-        <tr>
-          <th>Id</th>
-          <th>Year</th>
-          <th>Title</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of vencedores(); track item.id) {
-          <tr>
-            <td>{{ item.id }}</td>
-            <td>{{ item.year }}</td>
-            <td>{{ item.title }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Top 3 studios with winners</h5>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Win Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of estudios(); track item.name) {
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.winCount }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Producers with longest and shortest interval between wins</h5>
+
+        <h6>Maximum</h6>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Producer</th>
+              <th>Interval</th>
+              <th>Previous Year</th>
+              <th>Following Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of maioresIntervalos(); track $index) {
+              <tr>
+                <td>{{ item.producer }}</td>
+                <td>{{ item.interval }}</td>
+                <td>{{ item.previousWin }}</td>
+                <td>{{ item.followingWin }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        <h6>Minimum</h6>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Producer</th>
+              <th>Interval</th>
+              <th>Previous Year</th>
+              <th>Following Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of menoresIntervalos(); track $index) {
+              <tr>
+                <td>{{ item.producer }}</td>
+                <td>{{ item.interval }}</td>
+                <td>{{ item.previousWin }}</td>
+                <td>{{ item.followingWin }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">List movie winners by year</h5>
+
+        <div class="input-group mb-3">
+          <input #ano type="number" class="form-control" placeholder="Search by year" />
+          <button class="btn btn-primary" (click)="buscarVencedores(ano.value)">Search</button>
+        </div>
+
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Year</th>
+              <th>Title</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of vencedores(); track item.id) {
+              <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.year }}</td>
+                <td>{{ item.title }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
